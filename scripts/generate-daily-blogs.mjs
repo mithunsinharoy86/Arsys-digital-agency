@@ -63,8 +63,8 @@ function appendArticleToSiteTs(article) {
 `;
 
   // Find the closing bracket of the articles array
-  // Articles array is `export const articles: Article[] = [...]`
-  const articlesArrayRegex = /(export const articles:\s*Article\[\]\s*=\s*\[)([\s\S]*?)(\n\];)/;
+  // Articles array is `export const articles = [...]` or `export const articles: Article[] = [...]`
+  const articlesArrayRegex = /(export const articles(?:\s*:\s*Article\[\])?\s*=\s*\[)([\s\S]*?)(\n\];)/;
   if (!articlesArrayRegex.test(content)) {
     throw new Error('Could not locate articles array in site.ts');
   }
@@ -143,6 +143,7 @@ async function run() {
       }
     } catch (err) {
       console.error(`[orchestrator] Failed generating "${topic.title}":`, err.message);
+      qcResults.push({ topic, error: err.message, status: 'GENERATION_FAILED' });
     }
   }
 
@@ -161,6 +162,12 @@ async function run() {
     results: qcResults,
   }, null, 2), 'utf8');
   console.log(`✓ [orchestrator] Written QC audit report to ${reportPath}`);
+
+  // If no articles approved and any generation errors occurred, fail the step so GitHub Actions reports it clearly
+  if (approvedArticles.length === 0 && qcResults.some(r => r.error)) {
+    console.error('ERROR: Generation failed for all topics. Check API key and model permissions.');
+    process.exit(1);
+  }
 
   // 5. Publish approved articles to site.ts and topic-history.json
   if (approvedArticles.length > 0) {
