@@ -65,6 +65,9 @@ jobs:
             git remote add arsys https://x-access-token:${ARSYS_PAT}@github.com/mithunsinharoy86/Arsys-digital-agency.git 2>/dev/null || true
             git push arsys main --force
             echo "Successfully published and synchronized to both repositories."
+            
+            # Post-deployment live probe & verification
+            node scripts/verify-live-deployment.mjs
           else
             echo "No new approved articles to publish today."
           fi
