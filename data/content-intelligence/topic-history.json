@@ -275,6 +275,45 @@
         "US"
       ],
       "searchIntent": "Problem-Solving"
+    },
+    {
+      "id": "custom-headless-commerce-vs-shopify-plus",
+      "title": "Custom Headless Commerce vs Shopify Plus: Complete Performance and TCO Analysis",
+      "slug": "custom-headless-commerce-vs-shopify-plus",
+      "primaryKeyword": "headless commerce vs shopify plus",
+      "publishedDate": "2026-12-02",
+      "service": "WEBSITE STRATEGY",
+      "industry": "Ecommerce",
+      "market": [
+        "UK"
+      ],
+      "searchIntent": "Commercial Investigation"
+    },
+    {
+      "id": "scaling-performance-max-high-aov-brands",
+      "title": "Scaling Performance Max (PMax) Campaigns for High-AOV DTC Brands",
+      "slug": "scaling-performance-max-high-aov-brands",
+      "primaryKeyword": "Performance Max scaling strategy",
+      "publishedDate": "2026-12-02",
+      "service": "PERFORMANCE MARKETING",
+      "industry": "Ecommerce",
+      "market": [
+        "UK"
+      ],
+      "searchIntent": "Strategic / How-To"
+    },
+    {
+      "id": "designing-b2b-saas-data-tables",
+      "title": "Designing Complex B2B SaaS Data Tables: Information Architecture & Filtering",
+      "slug": "designing-b2b-saas-data-tables",
+      "primaryKeyword": "B2B SaaS data table UX",
+      "publishedDate": "2026-12-02",
+      "service": "UI/UX DESIGN",
+      "industry": "Professional and B2B Services",
+      "market": [
+        "UK"
+      ],
+      "searchIntent": "Strategic / How-To"
     }
   ]
 }
