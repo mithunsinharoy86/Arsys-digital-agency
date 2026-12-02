@@ -68,7 +68,12 @@ function appendArticleToSiteTs(article) {
 
   const updatedContent = content.replace(
     articlesArrayRegex,
-    (match, p1, p2, p3) => `${p1}${p2}\n${articleObjStr}${p3}`
+    (match, p1, p2, p3) => {
+      const trimmedBody = p2.trimEnd();
+      const needsComma = trimmedBody.length > 0 && !trimmedBody.endsWith(',');
+      const separator = needsComma ? ',\n' : '\n';
+      return `${p1}${trimmedBody}${separator}${articleObjStr.trimEnd()}${p3}`;
+    }
   );
 
   fs.writeFileSync(SITE_TS_PATH, updatedContent, 'utf8');
