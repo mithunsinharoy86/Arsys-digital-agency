@@ -37,30 +37,27 @@ function extractExistingArticles() {
 }
 
 /**
- * Append an approved article into site.ts
+ * Append an approved article into site.ts using exact site.ts Article schema
  */
 function appendArticleToSiteTs(article) {
   const content = fs.readFileSync(SITE_TS_PATH, 'utf8');
-  
-  // Format article object matching site.ts schema
-  const articleObjStr = `  {
-    id: '${article.slug}',
-    title: ${JSON.stringify(article.title)},
-    slug: ${JSON.stringify(article.slug)},
-    excerpt: ${JSON.stringify(article.excerpt)},
-    category: ${JSON.stringify(article.category || 'Engineering')},
-    readTime: ${JSON.stringify(article.readTime || '8 min read')},
-    publishedAt: ${JSON.stringify(article.publishedAt)},
-    image: ${JSON.stringify(article.image)},
-    imageAlt: ${JSON.stringify(article.imageAlt)},
-    author: {
-      name: ${JSON.stringify(article.author.name)},
-      role: ${JSON.stringify(article.author.role)},
-      avatar: ${JSON.stringify(article.author.avatar)},
-    },
-    content: ${JSON.stringify(article.content)},
-  },
-`;
+
+  const articleObj = {
+    slug: article.slug,
+    category: article.category || 'STRATEGY & ENGINEERING',
+    title: article.title,
+    intro: article.intro,
+    visual: article.visual || 'web',
+    publishedAt: article.publishedAt,
+    image: article.image,
+    imageAlt: article.imageAlt,
+    author: article.author,
+    sections: article.sections,
+    conclusion: article.conclusion,
+    faqs: article.faqs,
+  };
+
+  const articleObjStr = `  ${JSON.stringify(articleObj, null, 2).replace(/\n/g, '\n  ')},\n`;
 
   // Find the closing bracket of the articles array
   // Articles array is `export const articles = [...]` or `export const articles: Article[] = [...]`

@@ -115,12 +115,10 @@ function renderRichText(text: string): React.ReactNode {
 }
 
 export function ArticleContent({ article }: { article: typeof articles[number] }) {
-  const coverImage = visualMap[article.visual] || images.team;
+  const artAny = article as Record<string, any>;
+  const coverImage = artAny.image || visualMap[article.visual] || images.team;
   const relatedService = serviceLinkMap[article.slug];
   const companionArticles = articles.filter((a) => a.slug !== article.slug).slice(0, 2);
-
-  // Type helper for rich fields that may exist on extended articles
-  const artAny = article as Record<string, any>;
 
   return (
     <article className="article-body">
@@ -130,20 +128,20 @@ export function ArticleContent({ article }: { article: typeof articles[number] }
           src={coverImage}
           width="900"
           height="600"
-          alt="Editorial photography accompanying this digital strategy guide"
+          alt={artAny.imageAlt || 'Editorial photography accompanying this digital strategy guide'}
           loading="lazy"
           decoding="async"
         />
         <div className="article-cover-meta">
           <span>
-            <UserCheck size={14} /> Klyro Works Senior Strategy &amp; Engineering Team
+            <UserCheck size={14} /> {artAny.author?.name || 'Klyro Works Senior Strategy & Engineering Team'}
           </span>
           <span>·</span>
           <span>
             <Clock size={14} /> 10&ndash;14 Min Read (1,200+ Words)
           </span>
           <span>·</span>
-          <span>Updated Q4 2026</span>
+          <span>{artAny.publishedAt ? `Published ${artAny.publishedAt}` : 'Updated Q4 2026'}</span>
         </div>
       </div>
 

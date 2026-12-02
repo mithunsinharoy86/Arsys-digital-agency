@@ -10,8 +10,8 @@ const TOPIC_HISTORY_PATH = path.resolve('data/content-intelligence/topic-history
 
 // Core Services
 export const SERVICES = [
-  { id: 'web-development', name: 'Website Development', path: '/services/web-development' },
-  { id: 'seo-services', name: 'SEO Services', path: '/services/seo-services' },
+  { id: 'web-development', name: 'Website Development', path: '/services/website-development' },
+  { id: 'seo-services', name: 'SEO Services', path: '/services/seo' },
   { id: 'digital-marketing', name: 'Digital Marketing and Paid Search', path: '/services/digital-marketing' },
   { id: 'ai-automation', name: 'AI Automation and Workflows', path: '/services/ai-automation' },
   { id: 'ui-ux-design', name: 'UI/UX Design and Product Strategy', path: '/services/ui-ux-design' },
@@ -52,7 +52,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'real estate website lead conversion',
     secondaryKeywords: ['property search UX', 'MLS integration best practices', 'real estate landing pages', 'property inquiry rate'],
     searchIntent: 'Commercial Investigation / Problem-Solving',
-    internalLinkTarget: '/services/web-development',
+    internalLinkTarget: '/services/website-development',
   },
   {
     serviceId: 'web-development',
@@ -64,7 +64,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'headless commerce vs shopify plus',
     secondaryKeywords: ['ecommerce site speed', 'headless shopify architecture', 'enterprise ecommerce platform', 'custom frontend dev'],
     searchIntent: 'Commercial Investigation',
-    internalLinkTarget: '/services/web-development',
+    internalLinkTarget: '/services/website-development',
   },
   {
     serviceId: 'web-development',
@@ -76,7 +76,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'healthcare patient booking portal development',
     secondaryKeywords: ['clinic appointment system', 'patient data security', 'telehealth portal architecture', 'medical web app'],
     searchIntent: 'Informational / How-To',
-    internalLinkTarget: '/services/web-development',
+    internalLinkTarget: '/services/website-development',
   },
   {
     serviceId: 'web-development',
@@ -88,7 +88,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'Nextjs 15 enterprise architecture',
     secondaryKeywords: ['React server components', 'B2B web app performance', 'scalable frontend architecture', 'Core Web Vitals enterprise'],
     searchIntent: 'Informational / Strategic',
-    internalLinkTarget: '/services/web-development',
+    internalLinkTarget: '/services/website-development',
   },
 
   // 2. SEO Services
@@ -102,7 +102,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'local SEO for dental clinics',
     secondaryKeywords: ['dental Google Business Profile', 'healthcare local citations', 'patient acquisition local search', 'dental clinic SEO audit'],
     searchIntent: 'Commercial Investigation / How-To',
-    internalLinkTarget: '/services/seo-services',
+    internalLinkTarget: '/services/seo',
   },
   {
     serviceId: 'seo-services',
@@ -114,7 +114,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'ecommerce crawl budget optimization',
     secondaryKeywords: ['index bloat fix', 'faceted navigation SEO', 'canonical tag strategy', 'XML sitemap clean up'],
     searchIntent: 'Technical Problem-Solving',
-    internalLinkTarget: '/services/seo-services',
+    internalLinkTarget: '/services/seo',
   },
   {
     serviceId: 'seo-services',
@@ -126,7 +126,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'B2B programmatic SEO strategy',
     secondaryKeywords: ['data-driven page generation', 'topical authority architecture', 'high intent landing pages', 'enterprise SEO automation'],
     searchIntent: 'Strategic Insights',
-    internalLinkTarget: '/services/seo-services',
+    internalLinkTarget: '/services/seo',
   },
   {
     serviceId: 'seo-services',
@@ -138,7 +138,7 @@ export const TOPIC_MATRIX = [
     primaryKeyword: 'real estate listing SEO issues',
     secondaryKeywords: ['MLS duplicate content', 'property schema markup', 'local housing keywords', 'real estate search visibility'],
     searchIntent: 'Problem-Solving',
-    internalLinkTarget: '/services/seo-services',
+    internalLinkTarget: '/services/seo',
   },
 
   // 3. Digital Marketing & Paid Search
