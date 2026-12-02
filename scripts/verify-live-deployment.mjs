@@ -42,7 +42,9 @@ async function verifyLive() {
   // 2. Verify recent live blog URLs from site.ts
   if (fs.existsSync(SITE_TS_PATH)) {
     const content = fs.readFileSync(SITE_TS_PATH, 'utf8');
-    const slugMatches = [...content.matchAll(/slug:\s*['"]([^'"]+)['"]/g)].map(m => m[1]);
+    const articlesStart = content.indexOf('export const articles');
+    const articlesBody = articlesStart !== -1 ? content.slice(articlesStart) : content;
+    const slugMatches = [...articlesBody.matchAll(/"slug":\s*"([^"]+)"|slug:\s*['"]([^'"]+)['"]/g)].map(m => m[1] || m[2]);
     const recentSlugs = slugMatches.slice(-5); // verify last 5 blogs
 
     console.log(`\n[verifier] Probing ${recentSlugs.length} latest live articles...`);
