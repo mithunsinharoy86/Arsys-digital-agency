@@ -9,13 +9,17 @@ import path from 'node:path';
 const MEDIA_REGISTRY_PATH = path.resolve('data/content-intelligence/media-registry.json');
 
 /**
- * Load verified media registry
+ * Load verified media registry (supports both array and { images: [] } formats)
  */
 export function loadMediaRegistry() {
   if (fs.existsSync(MEDIA_REGISTRY_PATH)) {
     try {
       const data = fs.readFileSync(MEDIA_REGISTRY_PATH, 'utf-8');
-      return JSON.parse(data);
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed)) {
+        return { images: parsed };
+      }
+      return parsed;
     } catch (e) {
       console.warn(`[media-licensing] Error loading media registry: ${e.message}`);
     }
@@ -57,17 +61,32 @@ export function selectImageForTopic(serviceId, industry) {
   const registry = loadMediaRegistry();
   const images = registry.images || [];
 
-  // Match by service or industry tag
-  const matching = images.filter(img => {
-    const tags = (img.tags || []).map(t => t.toLowerCase());
-    return tags.includes(serviceId.toLowerCase()) || (industry && tags.includes(industry.toLowerCase()));
+  const normService = (serviceId || '').toLowerCase().replace(/-/g, ' ');
+  const normIndustry = (industry || '').toLowerCase();
+  const queryTerms = [
+    ...normService.split(/\s+/),
+    ...normIndustry.split(/\s+/),
+  ].filter((t) => t.length > 2 && t !== 'and' && t !== 'services');
+
+  // Score each image by tag overlap with industry & service
+  const scored = images.map((img) => {
+    const tags = (img.tags || []).map((t) => t.toLowerCase()).join(' ');
+    let score = 0;
+    if (normIndustry && tags.includes(normIndustry)) score += 5;
+    if (normService && tags.includes(normService)) score += 4;
+    for (const term of queryTerms) {
+      if (tags.includes(term)) score += 1;
+    }
+    return { img, score };
   });
 
-  const pool = matching.length > 0 ? matching : images;
+  scored.sort((a, b) => b.score - a.score);
+  const topScore = scored[0]?.score || 0;
+  const pool = topScore > 0 ? scored.filter((s) => s.score === topScore).map((s) => s.img) : images;
+
   if (pool.length === 0) {
-    // Fallback verified Unsplash tech image
     return {
-      imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80',
+      imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fm=webp&fit=crop&w=1200&q=80',
       source: 'Unsplash',
       licenceUrl: 'https://unsplash.com/license',
       photographer: 'Carlos Muza',
@@ -75,13 +94,15 @@ export function selectImageForTopic(serviceId, industry) {
     };
   }
 
-  // Random pick from matching pool
   const pick = pool[Math.floor(Math.random() * pool.length)];
+  const imageUrl = pick.cdnUrl || pick.imageUrl;
+  const licenceUrl = pick.licenseUrl || pick.licenceUrl;
+
   return {
-    imageUrl: pick.imageUrl,
+    imageUrl,
     source: pick.source,
-    licenceUrl: pick.licenceUrl,
+    licenceUrl,
     photographer: pick.photographer,
-    credit: `Photo by ${pick.photographer} on ${pick.source} (${pick.licenceUrl})`,
+    credit: `Photo by ${pick.photographer} on ${pick.source} (${licenceUrl})`,
   };
 }

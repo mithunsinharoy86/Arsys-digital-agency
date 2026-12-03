@@ -3455,7 +3455,7 @@ export const articles = [
     "intro": "Boost real estate website lead conversion by fixing sluggish property search UX, messy MLS integrations, and weak real estate landing pages for US buyers.",
     "visual": "web",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Why Real Estate Websites Fail to Convert Property Leads (And How to Fix It) - real estate website lead conversion",
     "author": {
       "name": "Klyro Works Strategy",
@@ -3589,7 +3589,7 @@ export const articles = [
     "intro": "Master local SEO for dental clinics operating across multiple locations. Learn advanced Google Maps optimization, schema, and healthcare citation strategies.",
     "visual": "seo",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Local SEO for Multi-Location Dental Clinics: Google Maps and Citation Strategy - local SEO for dental clinics",
     "author": {
       "name": "Klyro Works Strategy",
@@ -3723,7 +3723,7 @@ export const articles = [
     "intro": "Stop wasting budget on clicks that never convert. Master healthcare google ads conversion optimization to lower your patient acquisition cost today.",
     "visual": "marketing",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Why Healthcare Google Ads Drive Costly Clicks Without Booked Appointments - healthcare google ads conversion optimization",
     "author": {
       "name": "Klyro Works Strategy",
@@ -3864,7 +3864,7 @@ export const articles = [
     "intro": "Streamline operations and protect SLAs using AI customer support triage automation powered by custom LLMs, webhooks, and modern API architectures.",
     "visual": "ai",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Automating Customer Support Triage with Custom LLMs and Webhooks - AI customer support triage automation",
     "author": {
       "name": "Klyro Works Strategy",
@@ -4005,7 +4005,7 @@ export const articles = [
     "intro": "Master mobile checkout UX optimization on Shopify to eliminate friction, secure US ecommerce revenue, and drive cart abandonment rate reduction.",
     "visual": "design",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Mobile Checkout UX Redesign: Reducing Cart Abandonment on Shopify - mobile checkout UX optimization",
     "author": {
       "name": "Klyro Works Strategy",
@@ -4137,7 +4137,7 @@ export const articles = [
     "intro": "Compare headless commerce vs shopify plus for UK enterprise brands. Analyze site speed, architecture, custom frontend dev, and total cost of ownership.",
     "visual": "web",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Custom Headless Commerce vs Shopify Plus: Complete Performance and TCO Analysis - headless commerce vs shopify plus",
     "author": {
       "name": "Klyro Works Strategy",
@@ -4284,7 +4284,7 @@ export const articles = [
     "intro": "Master a sophisticated Performance Max scaling strategy for UK high-AOV DTC brands. Drive high ticket ROAS and efficient e-commerce paid acquisition.",
     "visual": "marketing",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Scaling Performance Max (PMax) Campaigns for High-AOV DTC Brands - Performance Max scaling strategy",
     "author": {
       "name": "Klyro Works Strategy",
@@ -4418,7 +4418,7 @@ export const articles = [
     "intro": "Master B2B SaaS data table UX with advanced information architecture, complex filtering frameworks, and enterprise-grade data grid usability standards.",
     "visual": "design",
     "publishedAt": "2026-12-02",
-    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=80",
+    "image": "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fm=webp&fit=crop&w=1200&q=80",
     "imageAlt": "Designing Complex B2B SaaS Data Tables: Information Architecture & Filtering - B2B SaaS data table UX",
     "author": {
       "name": "Klyro Works Strategy",
