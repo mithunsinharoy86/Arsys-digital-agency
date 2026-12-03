@@ -64,8 +64,26 @@ function getRecentlyUsedImageUrls() {
     const content = fs.readFileSync(siteTsPath, 'utf-8');
     const articlesStart = content.indexOf('export const articles');
     const body = articlesStart !== -1 ? content.slice(articlesStart) : content;
-    const matches = [...body.matchAll(/"image":\s*"([^"]+)"/g)].map((m) => m[1]);
-    return new Set(matches);
+    const used = new Set([...body.matchAll(/"image":\s*"([^"]+)"/g)].map((m) => m[1]));
+
+    // Also include legacy visualMap URLs used by original 10 articles
+    const visualUrls = {
+      property: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      dental: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      team: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      seo: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      ai: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      web: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      marketing: 'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      ecommerce: 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      design: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      branding: 'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fm=webp&fit=crop&w=1200&q=80',
+      healthcare: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fm=webp&fit=crop&w=1200&q=80',
+    };
+    for (const m of body.matchAll(/"visual":\s*"([^"]+)"/g)) {
+      if (visualUrls[m[1]]) used.add(visualUrls[m[1]]);
+    }
+    return used;
   } catch {
     return new Set();
   }
