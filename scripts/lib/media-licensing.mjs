@@ -55,11 +55,29 @@ export function validateImageLicence(imageEntry) {
 }
 
 /**
+ * Read image URLs already used in site.ts so we avoid repeating images across recent blogs
+ */
+function getRecentlyUsedImageUrls() {
+  try {
+    const siteTsPath = path.resolve('apps/web/src/data/site.ts');
+    if (!fs.existsSync(siteTsPath)) return new Set();
+    const content = fs.readFileSync(siteTsPath, 'utf-8');
+    const articlesStart = content.indexOf('export const articles');
+    const body = articlesStart !== -1 ? content.slice(articlesStart) : content;
+    const matches = [...body.matchAll(/"image":\s*"([^"]+)"/g)].map((m) => m[1]);
+    return new Set(matches);
+  } catch {
+    return new Set();
+  }
+}
+
+/**
  * Select a verified royalty-free image matching the article's service and industry
  */
 export function selectImageForTopic(serviceId, industry) {
   const registry = loadMediaRegistry();
   const images = registry.images || [];
+  const usedUrls = getRecentlyUsedImageUrls();
 
   const normService = (serviceId || '').toLowerCase().replace(/-/g, ' ');
   const normIndustry = (industry || '').toLowerCase();
@@ -68,8 +86,9 @@ export function selectImageForTopic(serviceId, industry) {
     ...normIndustry.split(/\s+/),
   ].filter((t) => t.length > 2 && t !== 'and' && t !== 'services');
 
-  // Score each image by tag overlap with industry & service
+  // Score each image by tag overlap and penalize already-used images so every blog gets a fresh image
   const scored = images.map((img) => {
+    const url = img.cdnUrl || img.imageUrl;
     const tags = (img.tags || []).map((t) => t.toLowerCase()).join(' ');
     let score = 0;
     if (normIndustry && tags.includes(normIndustry)) score += 5;
@@ -77,12 +96,15 @@ export function selectImageForTopic(serviceId, industry) {
     for (const term of queryTerms) {
       if (tags.includes(term)) score += 1;
     }
+    if (!usedUrls.has(url)) {
+      score += 20; // Strongly prefer unused images
+    }
     return { img, score };
   });
 
   scored.sort((a, b) => b.score - a.score);
   const topScore = scored[0]?.score || 0;
-  const pool = topScore > 0 ? scored.filter((s) => s.score === topScore).map((s) => s.img) : images;
+  const pool = scored.length > 0 ? scored.filter((s) => s.score === topScore).map((s) => s.img) : images;
 
   if (pool.length === 0) {
     return {

@@ -12,6 +12,30 @@
     "tags": ["web development", "analytics", "dashboard", "corporate strategy"]
   },
   {
+    "id": "webDevDashboard",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/bebda4e38f71",
+    "cdnUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Luke Chesser",
+    "photographerUrl": "https://unsplash.com/@lukechesser",
+    "verified": true,
+    "tags": ["web development", "saas", "data tables", "analytics", "professional and b2b services"]
+  },
+  {
+    "id": "webDevResponsive",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/187a5b1d37b8",
+    "cdnUrl": "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Hal Gatewood",
+    "photographerUrl": "https://unsplash.com/@halgatewood",
+    "verified": true,
+    "tags": ["web development", "ui ux design", "responsive", "frontend"]
+  },
+  {
     "id": "digitalMarketing",
     "source": "Unsplash",
     "originalUrl": "https://unsplash.com/photos/cd871a92f312",
@@ -22,6 +46,30 @@
     "photographerUrl": "https://unsplash.com/@campaign_creators",
     "verified": true,
     "tags": ["digital marketing", "ppc", "google ads", "performance marketing"]
+  },
+  {
+    "id": "socialMediaMarketing",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/5b21e879e113",
+    "cdnUrl": "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Alexander Shatov",
+    "photographerUrl": "https://unsplash.com/@alexbem",
+    "verified": true,
+    "tags": ["digital marketing", "social media", "meta ads", "paid search"]
+  },
+  {
+    "id": "contentStrategy",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/5fef28a66643",
+    "cdnUrl": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Andrew Neel",
+    "photographerUrl": "https://unsplash.com/@andrewtneel",
+    "verified": true,
+    "tags": ["seo services", "content marketing", "b2b", "strategy"]
   },
   {
     "id": "aiAutomation",
@@ -45,7 +93,7 @@
     "photographer": "Luke Peters",
     "photographerUrl": "https://unsplash.com/@lukepeters",
     "verified": true,
-    "tags": ["seo audit", "technical seo", "search visibility", "rankings"]
+    "tags": ["seo audit", "technical seo", "search visibility", "rankings", "seo services"]
   },
   {
     "id": "uiUxDesign",
@@ -69,7 +117,7 @@
     "photographer": "Austin Distel",
     "photographerUrl": "https://unsplash.com/@austindistel",
     "verified": true,
-    "tags": ["branding", "brand identity", "typography", "creative direction"]
+    "tags": ["branding", "branding creative", "brand identity", "typography", "creative direction"]
   },
   {
     "id": "ecommerceStore",
@@ -84,6 +132,30 @@
     "tags": ["ecommerce", "headless shopify", "retail", "dtc store"]
   },
   {
+    "id": "ecommerceFashion",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/e0b6ba687e04",
+    "cdnUrl": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Artificial Photography",
+    "photographerUrl": "https://unsplash.com/@artificialphotography",
+    "verified": true,
+    "tags": ["ecommerce", "dtc", "branding", "checkout"]
+  },
+  {
+    "id": "ecommerceWellness",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/0a67c5574f73",
+    "cdnUrl": "https://images.unsplash.com/photo-1556742049-0a67c5574f73?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Blake Wisz",
+    "photographerUrl": "https://unsplash.com/@blakewisz",
+    "verified": true,
+    "tags": ["ecommerce", "payments", "checkout", "mobile commerce"]
+  },
+  {
     "id": "teamCollaboration",
     "source": "Unsplash",
     "originalUrl": "https://unsplash.com/photos/009f0129c71c",
@@ -93,7 +165,31 @@
     "photographer": "Annie Spratt",
     "photographerUrl": "https://unsplash.com/@anniespratt",
     "verified": true,
-    "tags": ["team", "engineering", "collaboration", "consulting"]
+    "tags": ["team", "engineering", "collaboration", "consulting", "professional and b2b services"]
+  },
+  {
+    "id": "consultingAdvisory",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/c73779587ccf",
+    "cdnUrl": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Hunters Race",
+    "photographerUrl": "https://unsplash.com/@huntersrace",
+    "verified": true,
+    "tags": ["professional and b2b services", "consulting", "b2b", "enterprise"]
+  },
+  {
+    "id": "accountingTax",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/8d04cb21cd6c",
+    "cdnUrl": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Kelly Sikkema",
+    "photographerUrl": "https://unsplash.com/@kellysikkema",
+    "verified": true,
+    "tags": ["professional and b2b services", "finance", "roi", "analytics"]
   },
   {
     "id": "dentalAesthetic",
@@ -105,7 +201,31 @@
     "photographer": "Cedric Fauntleroy",
     "photographerUrl": "https://unsplash.com/@cedricfauntleroy",
     "verified": true,
-    "tags": ["dental clinic", "healthcare", "patient care", "medical practices"]
+    "tags": ["dental and healthcare", "dental clinic", "healthcare", "patient care", "medical practices"]
+  },
+  {
+    "id": "dentalOrthodontics",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/74f495363b67",
+    "cdnUrl": "https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Quang Tri NGUYEN",
+    "photographerUrl": "https://unsplash.com/@quangtringuyen",
+    "verified": true,
+    "tags": ["dental and healthcare", "dental clinic", "healthcare", "patient portal"]
+  },
+  {
+    "id": "dentalImplantology",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/1ef15d508118",
+    "cdnUrl": "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "National Cancer Institute",
+    "photographerUrl": "https://unsplash.com/@nci",
+    "verified": true,
+    "tags": ["dental and healthcare", "healthcare", "medical", "booking portal"]
   },
   {
     "id": "realEstateCommercial",
@@ -118,5 +238,29 @@
     "photographerUrl": "https://unsplash.com/@seanpollock",
     "verified": true,
     "tags": ["real estate", "commercial architecture", "corporate buildings", "property"]
+  },
+  {
+    "id": "realEstateLuxury",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/9991f1c4c750",
+    "cdnUrl": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "R ARCHITECTURE",
+    "photographerUrl": "https://unsplash.com/@rarchitecture_melbourne",
+    "verified": true,
+    "tags": ["real estate", "luxury property", "architecture", "residential"]
+  },
+  {
+    "id": "realEstateAgency",
+    "source": "Unsplash",
+    "originalUrl": "https://unsplash.com/photos/ce09059eeffa",
+    "cdnUrl": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fm=webp&fit=crop&w=1200&q=80",
+    "license": "Unsplash License - Free for commercial and non-commercial use",
+    "licenseUrl": "https://unsplash.com/license",
+    "photographer": "Tierra Mallorca",
+    "photographerUrl": "https://unsplash.com/@tierramallorca",
+    "verified": true,
+    "tags": ["real estate", "property keys", "home buying", "listings"]
   }
 ]
