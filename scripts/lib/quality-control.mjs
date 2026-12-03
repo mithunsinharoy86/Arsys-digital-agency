@@ -226,7 +226,7 @@ export function validateArticle(article, existingArticles = [], topicHistory = [
   }
 
   // 13. Statistical Claim & Credible Source Verification
-  const statMatches = [...combinedText.matchAll(/\b(\d+(?:\.\d+)?%|\d+(?:\.\d+)?x)\b/gi)]
+  const statMatches = [...combinedText.matchAll(/\b(\d+(?:\.\d+)?%|\d+(?:\.\d+)?x\b)/gi)]
     .map((m) => m[1])
     .filter((val) => val !== '100%' && val !== '0%');
   const sourcesCount = Array.isArray(article.sources) ? article.sources.length : 0;

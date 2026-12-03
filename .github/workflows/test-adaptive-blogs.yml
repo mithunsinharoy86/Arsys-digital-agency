@@ -1,0 +1,52 @@
+name: Test Adaptive Blogs (No Publish)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test-adaptive-editorial:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Generate 3 Sample Adaptive Articles (Non-Destructive)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node scripts/test-adaptive-editorial.mjs
+
+      - name: Upload 3-Sample Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-editorial-3-samples
+          path: reports/adaptive-editorial-3-samples-*.json
+
+      - name: Save Report Only to reports/ (No Live Site Changes)
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/adaptive-editorial-3-samples-*.json
+          if [ -n "$(git status --porcelain reports/)" ]; then
+            git commit -m "test(editorial): save 3-sample adaptive editorial report [skip ci]"
+            git push origin main
+            echo "Saved test report to reports/ without modifying published blogs or live site."
+          else
+            echo "No new report generated."
+          fi

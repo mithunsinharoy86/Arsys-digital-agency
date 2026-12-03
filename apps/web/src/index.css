@@ -3808,6 +3808,154 @@ details[open] .faq-plus { transform: rotate(45deg); color: #ea580c; }
   color: #047857;
   text-decoration: underline;
 }
+.article-subheading {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 24px 0 10px;
+  line-height: 1.35;
+}
+.article-ordered-list {
+  margin: 16px 0 22px;
+  padding-left: 22px;
+  display: grid;
+  gap: 10px;
+  color: #334155;
+  font-size: 15.5px;
+  line-height: 1.7;
+}
+.article-checklist {
+  list-style: none;
+  margin: 20px 0;
+  padding: 18px 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: grid;
+  gap: 10px;
+}
+.article-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #1e293b;
+}
+.article-code-wrap {
+  margin: 22px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #1e293b;
+  background: #0f172a;
+}
+.article-code-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+.article-code-wrap pre {
+  margin: 0;
+  padding: 16px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e2e8f0;
+}
+.article-quote-card {
+  margin: 24px 0;
+  padding: 20px 24px;
+  background: #f8fafc;
+  border-left: 4px solid #0f172a;
+  border-radius: 0 12px 12px 0;
+}
+.article-quote-card blockquote {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #0f172a;
+  font-style: italic;
+}
+.article-quote-card cite {
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  color: #475569;
+}
+.article-chart-card {
+  margin: 26px 0;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+.article-chart-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  color: #0f172a;
+}
+.article-chart-subtitle {
+  margin: 0 0 16px;
+  font-size: 13.5px;
+  color: #475569;
+}
+.article-chart-bars {
+  display: grid;
+  gap: 12px;
+}
+.article-chart-row {
+  display: grid;
+  gap: 6px;
+}
+.article-chart-label-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #1e293b;
+}
+.article-chart-track {
+  width: 100%;
+  height: 10px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.article-chart-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #059669, #10b981);
+  border-radius: 999px;
+}
+.article-chart-source {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+.article-blocks-flow {
+  display: grid;
+  gap: 4px;
+}
+@media (max-width: 640px) {
+  .article-infographic-card,
+  .article-chart-card,
+  .article-quote-card {
+    padding: 16px;
+  }
+  .article-code-wrap pre {
+    font-size: 12.5px;
+    padding: 12px;
+  }
+}
 .article-editorial-footer {
   display: flex;
   gap: 20px;

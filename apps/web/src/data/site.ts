@@ -3187,34 +3187,34 @@ export const articles = [
     "slug": "b2b-website-redesign-strategy-and-roi",
     "category": "DIGITAL TRANSFORMATION",
     "title": "The Executive Guide to B2B Website Redesign: Scope, Milestones, and Revenue ROI",
-    "intro": "Nearly 80% of corporate website redesigns run over schedule, exceed budget, or fail to produce tangible revenue impact. Discover the executive blueprint for managing an enterprise web redesign: from initial positioning and tech stack selection to milestone governance and SEO equity preservation.",
+    "intro": "Many corporate website redesigns run over schedule, exceed budget, or fail to produce measurable pipeline impact. Explore how to scope a B2B web redesign around commercial positioning, illustrative ROI modeling, milestone governance, and SEO migration protection.",
     "visual": "design",
     "sections": [
       {
         "title": "The High Cost of Cosmetic Redesigns: Why Visual Refreshes Fail",
         "paragraphs": [
-          "Every three to four years, executive leadership teams recognize that their corporate website feels dated. The typical corporate response is to commission an aesthetic facelift: engaging a design agency to produce sleek color palettes, trendy typography, and artistic hero videos. Six months and tens of thousands of dollars later, the new website launches to internal praise—only for commercial sales inquiries to remain completely stagnant or, worse, drop precipitously.",
-          "The fatal flaw in traditional website redesigns is treating a commercial web platform as a decorative art project rather than a mission-critical revenue engine. A corporate website is not a digital art gallery; it is your most visible commercial salesperson, working 24 hours a day, 365 days a year, across international time zones to validate your competence, answer objections, and persuade procurement leaders.",
-          "When a redesign focuses purely on cosmetic visuals without addressing value proposition clarity, message architecture, and technical crawl performance, it solves none of the underlying bottlenecks that prevented growth initially. High-ROI redesigns begin with commercial positioning: defining precisely who you serve, what quantifiable business outcome you deliver, and why your solution is distinctly superior to alternative options."
+          "Every three to four years, executive leadership teams recognize that their corporate website feels dated. The typical corporate response is to commission an aesthetic facelift: engaging a design agency to produce sleek color palettes, trendy typography, and artistic hero videos. Six months later, the new website launches to internal praise—only for commercial sales inquiries to remain stagnant or decline.",
+          "The fatal flaw in traditional website redesigns is treating a commercial web platform as a decorative art project rather than a revenue-supporting asset. A corporate website is not a digital art gallery; it works around the clock across time zones to validate competence, answer procurement objections, and convert qualified buyers into conversations.",
+          "When a redesign focuses purely on cosmetic visuals without addressing value proposition clarity, message architecture, and technical crawl performance, it solves none of the underlying bottlenecks that prevented growth initially. High-ROI redesigns begin with commercial positioning: defining precisely who you serve, what business outcome you deliver, and why your solution is stronger than alternative options."
         ],
         "bullets": [
           "The Cosmetic Trap: Prioritizing subjective visual tastes over buyer psychology and message comprehension.",
           "Unclear Commercial Positioning: Using vague corporate buzzwords that fail to articulate concrete commercial capabilities.",
-          "Disastrous SEO Equity Loss: Launching new URL structures without proper 301 redirect mapping, wiping out years of organic search equity.",
+          "Unplanned SEO Migrations: Launching new URL structures without proper 301 redirect mapping, risking years of accumulated organic search equity.",
           "Bloated Scope & Endless Timelines: Lacking milestone-driven engineering governance, leading to scope creep and postponed launches."
         ]
       },
       {
         "title": "Strategic Positioning & Information Architecture: Organizing for Buyer Intent",
         "paragraphs": [
-          "The first phase of a successful corporate redesign is strategic alignment. Before a single Figma wireframe is drafted, our team conducts deep stakeholder discovery to map the prospective client’s evaluation journey. Enterprise buyers conduct extensive due diligence before ever contacting a sales representative. If your site does not provide transparent methodology, case evidence, and technical specifications, they move on to competing vendors.",
+          "The first phase of a successful corporate redesign is strategic alignment. Before a single Figma wireframe is drafted, our team conducts stakeholder discovery to map the prospective client’s evaluation journey. Enterprise buyers conduct extensive due diligence before ever contacting a sales representative. If your site does not provide transparent methodology, case evidence, and technical specifications, they move on to competing vendors.",
           "By combining [strategic brand positioning and identity](/services/branding) with disciplined information architecture, your new platform replaces cluttered corporate menus with intuitive, intent-driven navigation. Sitemaps must be organized around how buyers think—by specific industry vertical, commercial challenge, and service scope—rather than mirroring your internal departmental hierarchy.",
-          "Each core service page must function as a self-contained conversion funnel: establishing immediate value above the fold, providing deep technical detail for analytical evaluators, showcasing verifiable case studies, and offering low-friction next steps for ready buyers."
+          "Each core service page must function as a self-contained conversion path: establishing immediate value above the fold, providing deep technical detail for analytical evaluators, and offering low-friction next steps for ready buyers."
         ],
         "image": {
           "src": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fm=webp&fit=crop&w=1200&q=80",
           "alt": "Corporate commercial architecture and enterprise digital transformation strategy",
-          "caption": "Figure 4.1: Structuring digital touchpoints around buyer evaluation cycles to maximize commercial pipeline conversion."
+          "caption": "Figure 1: Structuring digital touchpoints around buyer evaluation cycles to support commercial pipeline conversion."
         },
         "table": {
           "headers": [
@@ -3238,7 +3238,7 @@ export const articles = [
             ],
             [
               "Phase 3: Frontend Engineering",
-              "Sub-second React/Edge build, headless CMS integration, form security",
+              "Fast React/Edge build, headless CMS integration, form security",
               "Staging Environment Functional Review",
               "4 to 6 Weeks"
             ],
@@ -3251,37 +3251,83 @@ export const articles = [
           ]
         },
         "paragraphs_after": [
-          "Following a structured, milestone-driven development process guarantees predictable delivery, transparency across internal executive stakeholders, and zero surprise budget expansions."
+          "Following a structured, milestone-driven development process supports predictable delivery, transparency across internal executive stakeholders, and controlled budget governance."
         ]
       },
       {
-        "title": "Protecting Organic Search Equity: The Zero-Loss SEO Migration Protocol",
+        "title": "Financial ROI Modeling: Illustrative Assumptions, Payback Period, and Scenarios",
         "paragraphs": [
-          "The most catastrophic risk of a website redesign is the accidental destruction of established organic search rankings. When an inexperienced agency redesigns a website, they frequently alter URL structures, delete legacy pages, and omit canonical tags. When Googlebot crawls the new site and encounters dozens of 404 errors, the company’s organic search traffic and search visibility can plummet overnight by 50% or more.",
-          "A professional redesign mandates an exhaustive [enterprise SEO migration protection](/services/seo) protocol. Before development begins, every single indexable URL on the legacy domain is cataloged alongside its historical search impressions, backlinks, and keyword rankings.",
-          "A comprehensive 1-to-1 permanent redirect (301) matrix is engineered, ensuring that every old page redirects seamlessly to its exact topical equivalent on the new site. Furthermore, on-page Schema.org knowledge graph entities are implemented to communicate brand credentials, executive authors, and service scopes directly to Google’s semantic search models."
+          "To evaluate a B2B website redesign as a capital investment rather than an overhead expense, leadership teams should model expected unit economics before approving scope. Because actual conversion gains depend on traffic quality, sales execution, and market demand, any pre-launch model must use explicitly labelled illustrative assumptions.",
+          "Consider an illustrative mid-market B2B consultancy receiving 4,000 qualified monthly website visits, investing $25,000 in a positioning, UX, and technical rebuild. Suppose the baseline site converts 0.8% of visits into qualified inquiries (32 leads/month), closes 20% of qualified leads into clients (6.4 deals/month), and earns an average $8,000 gross profit per new client—generating $51,200 in monthly gross profit at a baseline customer acquisition cost (CAC) tied to existing marketing spend.",
+          "The scenario comparison below illustrates how modest, non-guaranteed changes in qualified inquiry conversion rate affect incremental monthly pipeline, gross profit, and estimated payback period under those fixed assumptions:"
         ],
-        "cta": {
-          "badge": "EXECUTIVE CONSULTATION INVITATION",
-          "title": "Planning a Corporate Website Redesign in 2026?",
-          "description": "Schedule a private 30-minute Architecture & Scope Review with Klyro Works senior leadership. We evaluate your current technical stack, identify conversion friction points, and provide a tailored milestone blueprint.",
-          "buttonText": "Book Executive Redesign Strategy Call",
-          "buttonHref": "/contact"
+        "table": {
+          "headers": [
+            "Illustrative Scenario ($25,000 Build)",
+            "Visitor-to-Lead Rate",
+            "Qualified Leads / Mo",
+            "Incremental Clients / Mo (at 20% Close)",
+            "Incremental Gross Profit / Mo",
+            "Estimated Payback Period"
+          ],
+          "rows": [
+            [
+              "Baseline (Current Site)",
+              "0.8% (Illustrative)",
+              "32",
+              "0 incremental",
+              "$0",
+              "N/A"
+            ],
+            [
+              "Conservative Lift",
+              "1.0% (+0.2 pts)",
+              "40 (+8)",
+              "+1.6 clients",
+              "+$12,800 / mo",
+              "~2.0 months"
+            ],
+            [
+              "Base Case",
+              "1.2% (+0.4 pts)",
+              "48 (+16)",
+              "+3.2 clients",
+              "+$25,600 / mo",
+              "~1.0 month"
+            ],
+            [
+              "Upside Case",
+              "1.5% (+0.7 pts)",
+              "60 (+28)",
+              "+5.6 clients",
+              "+$44,800 / mo",
+              "< 1.0 month"
+            ]
+          ]
         },
-        "callout": "A website redesign should be your company’s greatest commercial catalyst, not an SEO risk. Rigorous redirect engineering guarantees that you preserve 100% of your historical search equity while launching a sub-second platform."
+        "paragraphs_after": [
+          "These figures are strictly illustrative modeling exercises—not guaranteed client outcomes. In practice, teams should also factor in internal stakeholder hours, ongoing content or paid-acquisition spend when calculating blended CAC, and a realistic 60-to-90-day post-launch ramp while search engines re-index updated pages."
+        ]
       },
       {
-        "title": "Tech Stack Selection: Why Modern React Frameworks Outperform Legacy WordPress",
+        "title": "Protecting Organic Search Equity: Disciplined SEO Migration",
         "paragraphs": [
-          "Selecting the right technology stack determines your platform’s performance, security, and total cost of ownership for the next five to ten years. For over a decade, WordPress was the default choice for corporate websites. Today, however, enterprise organizations are aggressively migrating toward modern JavaScript frameworks like React, Next.js, and React Router.",
-          "Legacy WordPress platforms suffer from fundamental architectural weaknesses: vulnerable PHP runtimes requiring constant plugin patching, vulnerability to brute-force SQL attacks, and database bottlenecks that degrade mobile page load speeds. Maintaining a complex corporate WordPress installation often requires an ongoing cycle of plugin subscriptions, database cleanups, and emergency security patches.",
-          "Investing in [custom corporate website development](/services/website-development) with modern static and edge server-side rendering provides unmatched performance: zero database vulnerability surface, sub-second load times globally, and 100% intellectual property ownership. Explore [our verified design blueprints](/our-work) to examine real-world examples of high-performance enterprise platforms."
+          "One of the highest-stakes risks in a website redesign is the accidental disruption of established organic search rankings. When a redesign alters URL structures, removes legacy pages, or omits canonical tags without proper redirects, Googlebot encounters 404 errors and organic traffic can drop sharply.",
+          "A disciplined redesign requires an exhaustive [enterprise SEO migration protection](/services/seo) protocol. Before development begins, every indexable URL on the legacy domain is cataloged alongside its historical search impressions, backlinks, and keyword rankings.",
+          "A comprehensive 1-to-1 permanent redirect (301) matrix maps every legacy URL to its closest topical equivalent on the new site. Furthermore, on-page Schema.org markup communicates brand credentials, authorship, and service scopes clearly to search engines—helping preserve historical search equity while minimizing migration volatility."
+        ]
+      },
+      {
+        "title": "Tech Stack Selection: Modern React Frameworks vs. Legacy WordPress",
+        "paragraphs": [
+          "Selecting the right technology stack determines your platform’s performance, security posture, and total cost of ownership over the next five to ten years. Legacy WordPress installations often accumulate vulnerable PHP plugins, database bottlenecks that slow mobile rendering, and ongoing maintenance overhead from security patches and plugin conflicts.",
+          "Investing in [custom corporate website development](/services/website-development) with modern static pre-rendering and edge delivery reduces database-injection and plugin-exploit attack surfaces, supports fast global asset delivery, and gives your team full intellectual property ownership. Explore [our design blueprints](/our-work) to examine architectural examples."
         ],
         "bullets": [
-          "Ironclad Security Architecture: Pre-rendered static and edge platforms have no direct database exposure, eliminating 99% of common web attack vectors.",
-          "Sub-Second Global Delivery: Assets compiled to edge CDNs deliver instantaneous response times regardless of visitor geography.",
-          "Zero Subscription Dependency: Eradicating costly monthly plugin licenses that can break during automated system updates.",
-          "True Intellectual Property Ownership: Clean, modular, well-documented source code that your internal engineers can maintain with zero vendor lock-in."
+          "Reduced Attack Surface: Pre-rendered static platforms have no direct public database exposure, mitigating common SQL-injection and plugin-exploit risks.",
+          "Global CDN Delivery: Compiled static assets served from edge CDNs reduce server-response latency across regions.",
+          "Lower Plugin Dependency: Eliminates fragile third-party plugin chains that frequently break during automated updates.",
+          "Full IP Ownership: Clean, modular source code that your internal engineers can maintain without vendor lock-in."
         ]
       }
     ],
