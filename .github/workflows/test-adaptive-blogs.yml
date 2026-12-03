@@ -27,18 +27,50 @@ jobs:
         run: npm ci
 
       - name: Generate 3 Sample Adaptive Articles (Non-Destructive)
+        id: generate_test
+        continue-on-error: true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           node scripts/test-adaptive-editorial.mjs
 
+      - name: Display QC Summary
+        if: always()
+        run: |
+          node -e "
+            const fs = require('fs');
+            const files = fs.readdirSync('reports').filter(f => f.startsWith('adaptive-editorial-3-samples-')).sort();
+            const latest = files[files.length - 1];
+            if (!latest) { console.log('No report file found.'); process.exit(0); }
+            const data = JSON.parse(fs.readFileSync('reports/' + latest, 'utf8'));
+            console.log('Report:', latest);
+            console.log('Summary:', JSON.stringify(data.summary));
+            console.table(data.structuralComparison.map(s => ({
+              Format: s.format,
+              Gen: s.generationStatus,
+              QC: s.validationStatus,
+              Approval: s.editorialApprovalStatus,
+              Words: s.wordCount,
+              ReadTime: s.calculatedReadTime,
+              RelatedHub: s.showRelatedHub,
+              FAQs: s.hasFaqs
+            })));
+            for (const s of data.structuralComparison) {
+              if (s.rejectionReasons.length > 0) {
+                console.log('REJECTED:', s.title, '->', s.rejectionReasons.join(' | '));
+              }
+            }
+          "
+
       - name: Upload 3-Sample Report Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: adaptive-editorial-3-samples
           path: reports/adaptive-editorial-3-samples-*.json
 
       - name: Save Report Only to reports/ (No Live Site Changes)
+        if: always()
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
@@ -47,6 +79,10 @@ jobs:
             git commit -m "test(editorial): save 3-sample adaptive editorial report [skip ci]"
             git push origin main
             echo "Saved test report to reports/ without modifying published blogs or live site."
-          else
-            echo "No new report generated."
           fi
+
+      - name: Enforce QC Approval Gate
+        if: steps.generate_test.outcome != 'success'
+        run: |
+          echo "One or more generated samples were REJECTED by Quality Control. Check QC Summary above."
+          exit 1

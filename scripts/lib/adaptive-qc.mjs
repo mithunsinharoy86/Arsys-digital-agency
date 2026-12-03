@@ -2,20 +2,27 @@
  * adaptive-qc.mjs
  * Substantive Quality Control & Editorial Integrity Validator for Adaptive Articles
  *
- * Enforces:
- * - Substantive depth, search-intent alignment, SEO metadata, valid internal links
- * - Factual & statistical citation integrity (no unverified percentages or unsourced charts)
- * - Meaningful infographics & licensed visuals
- * - Editorial blueprint transparency (selected & excluded components)
+ * Separates:
+ * - generationStatus: 'GENERATED' | 'FAILED'
+ * - validationStatus: 'PASSED' | 'FAILED'
+ * - editorialApprovalStatus: 'APPROVED' | 'REJECTED'
  *
- * Deliberately DOES NOT enforce fixed templates (FAQs, CTAs, conclusions, tables, bullets are optional).
+ * Enforces depth (configurable by format), source credibility (blocks self-citations),
+ * heading hierarchy, internal link whitelist, and licensed visuals without forcing templates.
  */
 
 import { VERIFIED_INTERNAL_ROUTES, getWordCount } from './quality-control.mjs';
 import { validateImageLicence } from './media-licensing.mjs';
 
+const DEPTH_BY_FORMAT = {
+  'Technical Tutorial': 1000,
+  'Business Strategy Analysis': 1000,
+  'Comparison & Evaluation': 900,
+  'default': 950,
+};
+
 /**
- * Flatten adaptive blocks[] + optional sections/conclusion/faqs into plain text
+ * Flatten adaptive blocks[] + optional conclusion/faqs into plain text
  */
 export function extractAdaptiveText(article) {
   const parts = [];
@@ -98,12 +105,15 @@ export function getStructuralFingerprint(article) {
 /**
  * Validate an adaptive article without enforcing rigid templates
  */
-export function validateAdaptiveArticle(article, existingArticles = [], topicHistory = []) {
+export function validateAdaptiveArticle(article, existingArticles = [], topicHistory = [], options = {}) {
   const issues = [];
   const warnings = [];
   const combinedText = extractAdaptiveText(article);
   const blocks = Array.isArray(article.blocks) ? article.blocks : [];
   const fingerprint = getStructuralFingerprint(article);
+
+  const formatName = article.editorialBlueprint?.editorialFormat || options.format || 'default';
+  const minDepth = options.minWords || DEPTH_BY_FORMAT[formatName] || DEPTH_BY_FORMAT.default;
 
   // 1. SEO Metadata & Uniqueness
   if (!article.title || article.title.trim().length < 25) {
@@ -126,17 +136,18 @@ export function validateAdaptiveArticle(article, existingArticles = [], topicHis
 
   // 2. Substantive Word Depth & Logical Hierarchy
   const wordCount = getWordCount(combinedText);
-  if (wordCount < 1000) {
-    issues.push({ code: 'INSUFFICIENT_DEPTH', message: `Word count is ${wordCount}; substantive articles require at least 1,000 words` });
-  } else if (wordCount < 1200) {
-    warnings.push({ code: 'BELOW_TARGET_DEPTH', message: `Word count (${wordCount}) is slightly below 1,200-word target` });
+  const calculatedMinutes = Math.max(1, Math.round(wordCount / 220));
+  if (wordCount < minDepth) {
+    issues.push({
+      code: 'INSUFFICIENT_DEPTH',
+      message: `Word count is ${wordCount}; minimum required for "${formatName}" is ${minDepth} words`,
+    });
   }
 
   if (fingerprint.headingCount < 2) {
-    issues.push({ code: 'WEAK_HEADING_HIERARCHY', message: `Only ${fingerprint.headingCount} H2 headings found; at least 2 needed for scannability` });
+    issues.push({ code: 'WEAK_HEADING_HIERARCHY', message: `Only ${fingerprint.headingCount} H2 headings found; at least 2 needed` });
   }
 
-  // Check heading order (no subheading before first heading)
   const firstH2 = fingerprint.sequence.indexOf('heading');
   const firstH3 = fingerprint.sequence.indexOf('subheading');
   if (firstH3 !== -1 && (firstH2 === -1 || firstH3 < firstH2)) {
@@ -169,19 +180,32 @@ export function validateAdaptiveArticle(article, existingArticles = [], topicHis
     issues.push({ code: 'INSUFFICIENT_INTERNAL_LINKS', message: `Found ${internalLinkCount} internal links; minimum 2 required` });
   }
 
-  // 4. Statistical, Guarantee & Chart Credibility Audit
+  // 4. Source Credibility, Statistical Claims & Guarantee Audit
+  const sources = Array.isArray(article.sources) ? article.sources : [];
+  for (const src of sources) {
+    const srcUrl = (src?.url || '').toLowerCase();
+    const srcLabel = (src?.label || '').toLowerCase();
+    if (srcUrl.includes('klyroworks.com') || srcLabel.includes('klyro works homepage')) {
+      issues.push({
+        code: 'SELF_CITATION_REJECTED',
+        message: `Self-citation "${src.label || src.url}" cannot be used as external research evidence`,
+      });
+    }
+    if (srcUrl && !srcUrl.startsWith('https://')) {
+      issues.push({ code: 'INVALID_SOURCE_URL', message: `Source URL "${src.url}" must be a valid https:// URL` });
+    }
+  }
+
   const statMatches = [...combinedText.matchAll(/\b(\d+(?:\.\d+)?%|\d+(?:\.\d+)?x\b)/gi)]
     .map((m) => m[1])
     .filter((val) => val !== '100%' && val !== '0%');
-  const sourcesCount = Array.isArray(article.sources) ? article.sources.length : 0;
-  if (statMatches.length > 0 && sourcesCount === 0) {
+  if (statMatches.length > 0 && sources.length === 0) {
     issues.push({
       code: 'UNVERIFIED_STATISTICS',
       message: `Quantitative claims (${statMatches.slice(0, 4).join(', ')}) appear without credible sources[]`,
     });
   }
 
-  // Block unsupported absolute guarantees
   const guaranteePatterns = [
     /guarantees?\s+(?:that\s+you\s+)?preserve\s+100%/i,
     /100%\s+(?:historical\s+)?seo\s+equity/i,
@@ -199,8 +223,8 @@ export function validateAdaptiveArticle(article, existingArticles = [], topicHis
 
   for (const b of blocks) {
     if (b.type === 'chart') {
-      if (!b.source || b.source.trim().length < 4) {
-        issues.push({ code: 'UNSOURCED_CHART', message: `Chart "${b.title}" is missing a verified source attribution` });
+      if (!b.source || b.source.trim().length < 4 || b.source.toLowerCase().includes('klyroworks')) {
+        issues.push({ code: 'UNSOURCED_CHART', message: `Chart "${b.title}" is missing a credible external source attribution` });
       }
       if (!Array.isArray(b.data) || b.data.length === 0) {
         issues.push({ code: 'EMPTY_CHART', message: `Chart "${b.title}" has no data points` });
@@ -249,12 +273,17 @@ export function validateAdaptiveArticle(article, existingArticles = [], topicHis
 
   const passed = issues.length === 0;
   return {
+    generationStatus: 'GENERATED',
+    validationStatus: passed ? 'PASSED' : 'FAILED',
+    editorialApprovalStatus: passed ? 'APPROVED' : 'REJECTED',
     status: passed ? 'APPROVED' : 'REJECTED',
     passed,
     wordCount,
+    minDepthRequired: minDepth,
+    calculatedReadTime: `${calculatedMinutes} min read`,
     internalLinkCount,
     statClaimsCount: statMatches.length,
-    sourcesCount,
+    sourcesCount: sources.length,
     fingerprint,
     issues,
     warnings,

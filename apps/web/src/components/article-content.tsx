@@ -314,9 +314,6 @@ function renderAdaptiveBlock(block: any, idx: number): React.ReactNode {
 }
 
 function computeReadTimeLabel(article: Record<string, any>): string {
-  if (typeof article.readTime === 'string' && article.readTime.trim().length > 0) {
-    return article.readTime;
-  }
   const parts: string[] = [];
   if (article.intro) parts.push(article.intro);
   if (Array.isArray(article.blocks)) {
@@ -324,11 +321,14 @@ function computeReadTimeLabel(article: Record<string, any>): string {
       if (!b) continue;
       if (b.text) parts.push(b.text);
       if (b.title) parts.push(b.title);
+      if (b.subtitle) parts.push(b.subtitle);
+      if (b.description) parts.push(b.description);
       if (Array.isArray(b.items)) {
         for (const item of b.items) {
           parts.push(typeof item === 'string' ? item : `${item?.title || ''} ${item?.detail || ''}`);
         }
       }
+      if (Array.isArray(b.headers)) parts.push(...b.headers);
       if (Array.isArray(b.rows)) {
         for (const row of b.rows) {
           if (Array.isArray(row)) parts.push(...row);
@@ -336,6 +336,11 @@ function computeReadTimeLabel(article: Record<string, any>): string {
       }
       if (Array.isArray(b.nodes)) {
         for (const n of b.nodes) parts.push(`${n?.title || ''} ${n?.detail || ''}`);
+      }
+      if (Array.isArray(b.data)) {
+        for (const d of b.data) {
+          if (d?.label) parts.push(d.label);
+        }
       }
     }
   }

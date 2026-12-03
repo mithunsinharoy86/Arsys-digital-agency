@@ -3,11 +3,13 @@
  * AI Editorial Director & Adaptive Block-Based Content Generator for Klyro Works
  *
  * Implements 10-question Editorial Blueprint planning + flexible ordered blocks[]
- * generation without forcing fixed templates or fabricated statistics.
+ * generation without forcing fixed templates, static readTime, or self-citations.
  */
 
 import { callGemini } from './gemini-generator.mjs';
 import { selectImageForTopic } from './media-licensing.mjs';
+import { getWordCount } from './quality-control.mjs';
+import { extractAdaptiveText } from './adaptive-qc.mjs';
 
 const VISUAL_BY_SERVICE = {
   'web-development': 'web',
@@ -45,7 +47,7 @@ TOPIC SPECIFICATION:
 - Secondary Keywords: ${JSON.stringify(topicSpec.secondaryKeywords)}
 - Search Intent: "${topicSpec.searchIntent}"
 
-RECENT ARTICLE BLUEPRINTS (avoid repeating identical patterns unnecessarily):
+RECENT ARTICLE BLUEPRINTS (make independent decisions; avoid repeating identical component stacks):
 ${recentSummary}
 
 STEP 1 — EDITORIAL DIRECTOR EVALUATION (output in "editorialBlueprint"):
@@ -55,64 +57,67 @@ Evaluate these 10 questions honestly before writing:
 3. Who is the intended reader?
 4. What information does the reader actually need?
 5. What is the most logical way to explain the subject?
-6. Would a table improve understanding?
+6. Would a table improve understanding? (If prose is clearer, omit the table.)
 7. Would an image or diagram explain something better than text?
-8. Would an infographic communicate complex information more effectively?
+8. Would an infographic communicate complex information more effectively? (Do NOT include an infographic just to look fancy.)
 9. Are practical examples, code snippets, calculations, or checklists necessary?
-10. Would a CTA be contextually appropriate?
+10. Would a CTA or Related Hub be contextually appropriate, or should they be omitted?
 
-Based on those answers, decide:
-- "showFeaturedImage": boolean (true if a cover photo adds editorial/visual value; false if a pure text/diagram-first layout is stronger).
-- "showRelatedHub": boolean (true if pointing to connected services/guides helps; false if the article stands better on its own).
-- "componentsSelected": array of { "component": string, "reason": string } explaining why each included component was chosen.
-- "componentsExcluded": array of { "component": string, "reason": string } explaining why excluded components (e.g., FAQs, table, chart, infographic, CTA, inline image, code) were deliberately left out.
+Based on those answers, decide independently:
+- "showFeaturedImage": boolean (choose true or false based on whether a cover photo genuinely adds value).
+- "showRelatedHub": boolean (default false unless connecting to other service/blog hubs genuinely serves the reader's next step).
+- "componentsSelected": array of { "component": string, "reason": string }.
+- "componentsExcluded": array of { "component": string, "reason": string } (explicitly explain why excluded components—like FAQs, table, infographic, checklist, CTA, relatedHub, code, image—were left out).
 
 STEP 2 — ADAPTIVE CONTENT COMPONENTS ("blocks" array):
-Build an ordered "blocks" array using ONLY the components that add genuine informational value:
-- { "type": "heading", "text": "H2 heading" }
-- { "type": "subheading", "text": "H3 heading" }
-- { "type": "paragraph", "text": "Prose paragraph (supports markdown links [Anchor](/path))" }
-- { "type": "list", "ordered": false, "items": ["Item 1", "Item 2"] }
-- { "type": "checklist", "items": ["Actionable check 1", "Actionable check 2"] }
-- { "type": "steps", "items": [{ "title": "Step title", "detail": "Detailed instruction" }] }
-- { "type": "table", "headers": ["Col A", "Col B"], "rows": [["Val 1", "Val 2"]] }
-- { "type": "infographic", "eyebrow": "LABEL", "title": "Meaningful title", "subtitle": "Context", "nodes": [{ "stage": "01", "title": "Stage", "detail": "Real informational detail" }] }
-- { "type": "chart", "title": "Chart title", "subtitle": "Metric context", "data": [{ "label": "Item", "value": 75, "displayValue": "75%" }], "source": "Exact credible published source" }
-- { "type": "code", "language": "javascript", "filename": "optional-name.js", "code": "// real working example" }
-- { "type": "quote", "text": "Real principle or verified public statement (never invent fake quotes)", "attribution": "Named verified source" }
-- { "type": "image", "alt": "Descriptive alt text", "caption": "Editorial caption explaining what the visual shows" }
-- { "type": "callout", "title": "Key Consideration", "text": "Highlighted explanation" }
-- { "type": "cta", "badge": "OPTIONAL", "title": "Contextual CTA", "description": "Relevant next step", "buttonText": "Schedule Consultation", "buttonHref": "/contact" }
+- An article may use ONLY "heading", "subheading", and "paragraph" blocks if narrative prose is the clearest format.
+- Do NOT cram infographics, tables, checklists, and CTAs into every article. Select ONLY the 1–3 supporting components (if any) that genuinely improve comprehension for THIS topic.
+- Supported block types:
+  - { "type": "heading", "text": "H2 heading" }
+  - { "type": "subheading", "text": "H3 heading" }
+  - { "type": "paragraph", "text": "Prose paragraph (supports markdown links [Anchor](/path))" }
+  - { "type": "list", "ordered": false, "items": ["Item 1", "Item 2"] }
+  - { "type": "checklist", "items": ["Actionable check 1", "Actionable check 2"] }
+  - { "type": "steps", "items": [{ "title": "Step title", "detail": "Detailed instruction" }] }
+  - { "type": "table", "headers": ["Col A", "Col B"], "rows": [["Val 1", "Val 2"]] }
+  - { "type": "infographic", "eyebrow": "LABEL", "title": "Meaningful title", "subtitle": "Context", "nodes": [{ "stage": "01", "title": "Stage", "detail": "Real informational detail" }] }
+  - { "type": "chart", "title": "Chart title", "subtitle": "Metric context", "data": [{ "label": "Item", "value": 75, "displayValue": "75%" }], "source": "Exact credible published source" }
+  - { "type": "code", "language": "javascript", "filename": "optional-name.js", "code": "// real working example" }
+  - { "type": "quote", "text": "Verified public statement or engineering principle", "attribution": "Named verified source" }
+  - { "type": "image", "alt": "Descriptive alt text", "caption": "Editorial caption" }
+  - { "type": "callout", "title": "Key Consideration", "text": "Highlighted explanation" }
+  - { "type": "cta", "badge": "OPTIONAL", "title": "Contextual CTA", "description": "Relevant next step", "buttonText": "Schedule Consultation", "buttonHref": "/contact" }
 
-OPTIONAL TOP-LEVEL SECTIONS (include ONLY if genuinely useful for this specific topic):
-- "conclusion": { "title": "...", "paragraphs": ["..."], "takeaway": "..." } OR simply end with a closing heading/paragraph inside "blocks" and omit "conclusion".
-- "faqs": [{ "question": "...", "answer": "..." }] — OMIT "faqs" by default. Only include FAQs if genuinely non-obvious follow-up questions remain outside the main narrative.
-- "sources": [{ "label": "Credible Source Name", "url": "https://..." }] — REQUIRED if any precise statistics, benchmarks, or chart data are used.
+OPTIONAL TOP-LEVEL SECTIONS:
+- "conclusion": OMIT by default if ending with a closing heading/paragraph inside "blocks" flows more naturally.
+- "faqs": OMIT by default. Only include FAQs if genuinely non-obvious follow-up questions remain outside the narrative.
+- "sources": [{ "label": "Authoritative Source Name", "url": "https://..." }] — REQUIRED if any precise statistics, benchmarks, technical specs, or chart data are cited.
 
-STRICT FACTUAL, FINANCIAL & SEO RULES:
-1. NEVER invent statistics, percentages, ROI lifts, case studies, customer results, or fake quotations.
-2. NEVER use unsupported absolute guarantees (e.g. "guarantees 100% SEO equity", "eliminates 99% of attacks", "guaranteed sub-second", "nearly 80% fail"). Qualify engineering trade-offs honestly.
-3. For ROI, financial, or unit-economics topics: include explicitly labelled **illustrative assumptions** (investment, conversion rate, lead value, CAC, payback period, scenario comparisons) and explicitly note they are illustrative models—never actual client results.
-4. For image captions: NEVER start numbering at arbitrary numbers like "Figure 4.1". Use clean descriptive captions (or sequential "Figure 1", "Figure 2" only if multiple numbered figures exist).
-5. Any chart or percentage claim MUST come from a real, verifiable standard or published benchmark with its exact source identified in "sources" (and on the chart's "source" field).
-6. Target ~1,200–1,800 words of substantive, non-repetitive content.
+STRICT FACTUAL, TECHNICAL & CREDIBILITY RULES:
+1. NEVER cite "klyroworks.com" or your own agency website as research evidence. Cite authoritative external documentation (e.g., developers.google.com, developer.mozilla.org, w3.org, nodejs.org, ietf.org, baymard.com) when making technical or empirical claims.
+2. NEVER invent statistics, percentages, ROI lifts, case studies, customer results, or fake quotations.
+3. NEVER use unsupported absolute guarantees (e.g., "guarantees 100% SEO equity", "eliminates 99% of attacks", "guaranteed sub-second", "always restores cookies").
+4. Technical accuracy requirements:
+   - Server-side GTM / first-party tagging does NOT automatically restore unrestricted cookie lifespans (Safari ITP / browser tracking prevention and user consent still govern cookie storage; server-set HTTP cookies require same-site first-party DNS setup). GA4 Enhanced Conversions requires normalizing and SHA-256 hashing user-provided data with valid consent.
+   - Comparisons (e.g., CMS/IDX/architecture choices) must present legitimate trade-offs (cost, maintenance, team workflow, compliance, crawlability) rather than declaring a universal winner.
+   - Financial/ROI analyses must explicitly distinguish **pipeline value**, **gross revenue**, **gross profit**, and **net ROI**, using clearly labelled illustrative assumptions.
+5. For image captions: NEVER start numbering at arbitrary numbers like "Figure 4.1". Use clean descriptive captions.
+6. Write thorough, substantive, non-padded explanations (target 1,050–1,600 words for tutorials/analyses; 950–1,400 words for focused comparisons) with zero filler.
 7. Embed at least 2 natural internal links using ONLY verified site routes:
    "${topicSpec.internalLinkTarget}", "/contact", "/our-work", "/services", "/blogs", "/industries/real-estate", "/industries/dental-clinics", "/industries/ecommerce", "/industries/professional-services".
-8. Compute realistic "readTime" (e.g. "7 min read").
 
-Return ONLY raw valid JSON:
+Return ONLY raw valid JSON (do NOT include a readTime field; it will be calculated deterministically from rendered word count):
 {
   "slug": "${topicSpec.slug}",
   "category": "UPPERCASE CATEGORY",
   "title": "${topicSpec.title}",
   "intro": "140-180 character meta description aligned with search intent.",
-  "readTime": "8 min read",
   "visual": "${defaultVisual}",
   "primaryKeyword": "${topicSpec.primaryKeyword}",
   "secondaryKeywords": ${JSON.stringify(topicSpec.secondaryKeywords)},
   "searchIntent": "${topicSpec.searchIntent}",
   "showFeaturedImage": true,
-  "showRelatedHub": true,
+  "showRelatedHub": false,
   "editorialBlueprint": {
     "editorialFormat": "${topicSpec.format}",
     "subject": "...",
@@ -166,6 +171,13 @@ Return ONLY raw valid JSON:
       }
     }
   }
+
+  // Always compute readTime deterministically from actual rendered word count (220 WPM)
+  delete parsed.readTime;
+  const actualWords = getWordCount(extractAdaptiveText(parsed));
+  const calculatedMinutes = Math.max(1, Math.round(actualWords / 220));
+  parsed.calculatedWordCount = actualWords;
+  parsed.calculatedReadTime = `${calculatedMinutes} min read`;
 
   return parsed;
 }
