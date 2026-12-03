@@ -47,9 +47,9 @@ export async function callGemini(prompt, apiKey) {
           }),
         });
 
-        if (response.status === 429 && attempt === 1) {
-          console.warn(`[gemini-generator] Rate limited on ${model} (429). Waiting 5s before retry...`);
-          await sleep(5000);
+        if ((response.status === 429 || response.status === 503) && attempt === 1) {
+          console.warn(`[gemini-generator] Temporary ${response.status} on ${model}. Waiting 8s before retry...`);
+          await sleep(8000);
           continue;
         }
 
