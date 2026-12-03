@@ -10,7 +10,7 @@
       "hasClientMiddleware": false,
       "hasDefaultExport": true,
       "hasErrorBoundary": true,
-      "module": "/assets/root-C-t81Rui.js",
+      "module": "/assets/root-DU-WQgo3.js",
       "imports": [
         "/assets/utils-DrTEVi0z.js",
         "/assets/jsx-runtime-DFMCVU4P.js",
@@ -28,7 +28,7 @@
         "/assets/site-zlVO8YV4.js"
       ],
       "css": [
-        "/assets/index-DhyT3rhJ.css"
+        "/assets/index-CWAkRdXu.css"
       ]
     },
     "routes/home": {
@@ -308,7 +308,7 @@
       "hasClientMiddleware": false,
       "hasDefaultExport": true,
       "hasErrorBoundary": false,
-      "module": "/assets/blog-detail-main-SjhJdgcW.js",
+      "module": "/assets/blog-detail-main-Ci9_vKjU.js",
       "imports": [
         "/assets/utils-DrTEVi0z.js",
         "/assets/jsx-runtime-DFMCVU4P.js",

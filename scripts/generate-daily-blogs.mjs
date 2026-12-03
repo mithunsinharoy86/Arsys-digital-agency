@@ -55,6 +55,7 @@ function appendArticleToSiteTs(article) {
     sections: article.sections,
     conclusion: article.conclusion,
     faqs: article.faqs,
+    ...(Array.isArray(article.sources) && article.sources.length > 0 ? { sources: article.sources } : {}),
   };
 
   const articleObjStr = `  ${JSON.stringify(articleObj, null, 2).replace(/\n/g, '\n  ')},\n`;

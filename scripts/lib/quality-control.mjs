@@ -1,9 +1,9 @@
 /**
  * quality-control.mjs
- * Independent 17-Point SEO Quality Control & Validation Engine for Klyro Works
+ * Independent SEO Quality Control & Credibility Validation Engine for Klyro Works
  *
  * Gemini is NEVER allowed to approve its own generated articles.
- * This script runs independently to strictly enforce production standards.
+ * This script runs independently to enforce substance, links, licensing, and source credibility.
  */
 
 import { validateImageLicence } from './media-licensing.mjs';
@@ -67,6 +67,22 @@ export function extractArticleText(article) {
       if (Array.isArray(s.paragraphs)) parts.push(...s.paragraphs);
       if (typeof s.text === 'string') parts.push(s.text);
       if (Array.isArray(s.bullets)) parts.push(...s.bullets);
+      if (Array.isArray(s.steps)) {
+        for (const st of s.steps) {
+          if (st.title) parts.push(st.title);
+          if (st.detail) parts.push(st.detail);
+        }
+      }
+      if (s.infographic) {
+        if (s.infographic.title) parts.push(s.infographic.title);
+        if (s.infographic.subtitle) parts.push(s.infographic.subtitle);
+        if (Array.isArray(s.infographic.nodes)) {
+          for (const n of s.infographic.nodes) {
+            if (n.title) parts.push(n.title);
+            if (n.detail) parts.push(n.detail);
+          }
+        }
+      }
       if (s.table) {
         if (Array.isArray(s.table.headers)) parts.push(...s.table.headers);
         if (Array.isArray(s.table.rows)) {
@@ -101,7 +117,7 @@ export function extractArticleText(article) {
 }
 
 /**
- * Validate an article draft against 17 strict production SEO rules
+ * Validate an article draft against production SEO, editorial, and credibility rules
  */
 export function validateArticle(article, existingArticles = [], topicHistory = []) {
   const issues = [];
@@ -157,38 +173,32 @@ export function validateArticle(article, existingArticles = [], topicHistory = [
     }
   }
 
-  // 8. Structured Sections check (must have 3+ sections with paragraphs)
+  // 8. Sections check (flexible 3+ sections — content determines format)
   const sections = Array.isArray(article.sections) ? article.sections : [];
   if (sections.length < 3) {
     issues.push({ code: 'FEW_SECTIONS', message: `Found only ${sections.length} sections. Minimum required is 3` });
   }
 
-  // 9. Table presence
-  const hasStructuredTable = sections.some((s) => s.table && Array.isArray(s.table.headers) && Array.isArray(s.table.rows) && s.table.rows.length > 0);
-  if (!hasStructuredTable) {
-    warnings.push({ code: 'MISSING_TABLE', message: 'No comparison table detected in sections' });
-  }
-
-  // 10. Call to Action (CTA) presence
+  // 9. Call to Action (CTA) presence
   const hasStructuredCta = sections.some((s) => s.cta && s.cta.title);
   const hasCtaText = /schedule|consultation|contact|klyro works|audit/i.test(combinedText);
   if (!hasStructuredCta && !hasCtaText) {
     issues.push({ code: 'MISSING_CTA', message: 'No clear Call to Action (CTA) detected in article' });
   }
 
-  // 11. FAQs section check
+  // 10. FAQs section check
   const faqsCount = Array.isArray(article.faqs) ? article.faqs.length : 0;
   if (faqsCount < 3) {
     issues.push({ code: 'MISSING_FAQS', message: `Found ${faqsCount} FAQs. Minimum 3 required` });
   }
 
-  // 12. Conclusion section check
+  // 11. Conclusion section check
   const hasConclusion = article.conclusion && Array.isArray(article.conclusion.paragraphs) && article.conclusion.paragraphs.length > 0;
   if (!hasConclusion) {
     issues.push({ code: 'MISSING_CONCLUSION', message: 'Structured conclusion object with paragraphs is required' });
   }
 
-  // 13. Internal Link Whitelisting
+  // 12. Internal Link Whitelisting
   const linkMatches = [...combinedText.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)];
   let internalLinkCount = 0;
   for (const match of linkMatches) {
@@ -202,7 +212,6 @@ export function validateArticle(article, existingArticles = [], topicHistory = [
       }
     }
   }
-  // Count structured CTA buttonHref if internal
   for (const s of sections) {
     if (s.cta?.buttonHref && s.cta.buttonHref.startsWith('/')) {
       internalLinkCount++;
@@ -214,6 +223,18 @@ export function validateArticle(article, existingArticles = [], topicHistory = [
 
   if (internalLinkCount < 2) {
     issues.push({ code: 'INSUFFICIENT_INTERNAL_LINKS', message: `Found only ${internalLinkCount} internal links. Minimum 2 required` });
+  }
+
+  // 13. Statistical Claim & Credible Source Verification
+  const statMatches = [...combinedText.matchAll(/\b(\d+(?:\.\d+)?%|\d+(?:\.\d+)?x)\b/gi)]
+    .map((m) => m[1])
+    .filter((val) => val !== '100%' && val !== '0%');
+  const sourcesCount = Array.isArray(article.sources) ? article.sources.length : 0;
+  if (statMatches.length > 0 && sourcesCount === 0) {
+    issues.push({
+      code: 'UNVERIFIED_STATISTICS',
+      message: `Article includes quantitative claims (${statMatches.slice(0, 4).join(', ')}) without any verified citations in sources[]`,
+    });
   }
 
   // 14. Image and Licensing check
@@ -261,6 +282,8 @@ export function validateArticle(article, existingArticles = [], topicHistory = [
     passed,
     wordCount,
     internalLinkCount,
+    statClaimsCount: statMatches.length,
+    sourcesCount,
     issues,
     warnings,
   };

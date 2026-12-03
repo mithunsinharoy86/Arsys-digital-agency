@@ -193,6 +193,43 @@ export function ArticleContent({ article }: { article: typeof articles[number] }
               </ul>
             )}
 
+            {/* Numbered Step-by-Step Implementation Guide if present */}
+            {'steps' in s && Array.isArray(s.steps) && s.steps.length > 0 && (
+              <ol className="article-steps-list">
+                {s.steps.map((step: { title: string; detail: string }, stIdx: number) => (
+                  <li key={stIdx} className="article-step-card">
+                    <span className="article-step-num">{stIdx + 1}</span>
+                    <div className="article-step-body">
+                      <strong>{step.title}</strong>
+                      <p>{renderRichText(step.detail)}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            )}
+
+            {/* Visual Process / Architecture Infographic if present */}
+            {'infographic' in s && s.infographic && Array.isArray(s.infographic.nodes) && s.infographic.nodes.length > 0 && (
+              <div className="article-infographic-card">
+                <div className="article-infographic-header">
+                  <span className="article-infographic-eyebrow">
+                    {s.infographic.eyebrow || 'VISUAL FRAMEWORK'}
+                  </span>
+                  <h3>{s.infographic.title}</h3>
+                  {s.infographic.subtitle && <p>{s.infographic.subtitle}</p>}
+                </div>
+                <div className="article-infographic-flow">
+                  {s.infographic.nodes.map((node: { stage?: string; title: string; detail: string }, nIdx: number) => (
+                    <div key={nIdx} className="article-infographic-node">
+                      <span className="article-infographic-stage">{node.stage || `Phase 0${nIdx + 1}`}</span>
+                      <strong>{node.title}</strong>
+                      <p>{renderRichText(node.detail)}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Structured Comparison Table if present */}
             {'table' in s && s.table && (
               <div className="article-table-wrap">
@@ -314,6 +351,26 @@ export function ArticleContent({ article }: { article: typeof articles[number] }
           ))}
         </div>
       </div>
+
+      {/* Credible Sources & Citations if present */}
+      {artAny.sources && Array.isArray(artAny.sources) && artAny.sources.length > 0 && (
+        <aside className="article-sources-box">
+          <h3>Verified Sources &amp; Industry References</h3>
+          <ul className="article-sources-list">
+            {artAny.sources.map((src: { label: string; url?: string }, sIdx: number) => (
+              <li key={sIdx}>
+                {src.url ? (
+                  <a href={src.url} target="_blank" rel="noopener noreferrer">
+                    {src.label}
+                  </a>
+                ) : (
+                  src.label
+                )}
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
 
       <div className="article-editorial-footer">
         <div className="article-editorial-logo-circle" aria-hidden="true">

@@ -39,7 +39,7 @@ export async function callGemini(prompt, apiKey) {
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
             generationConfig: {
-              temperature: 0.65,
+              temperature: 0.7,
               topP: 0.9,
               maxOutputTokens: 8192,
               responseMimeType: 'application/json',
@@ -77,16 +77,16 @@ export async function callGemini(prompt, apiKey) {
 }
 
 /**
- * Generate full 1,200 - 1,800 word SEO article in exact site.ts structured schema
+ * Generate full 1,200 - 1,800 word SEO article with adaptive editorial formatting
  */
 export async function generateArticleContent(topicSpec, apiKey) {
   const verifiedImage = selectImageForTopic(topicSpec.serviceId, topicSpec.industry);
   const defaultVisual = VISUAL_BY_SERVICE[topicSpec.serviceId] || 'web';
 
   const prompt = `
-You are a Principal Technical SEO Strategist and Senior Content Architect for Klyro Works (https://klyroworks.com/), a digital agency specializing in Web Development, SEO, Digital Marketing, AI Automation, UI/UX Design, and Branding.
+You are an experienced Content Strategist and Senior Editorial Director at Klyro Works (https://klyroworks.com/), a digital agency specializing in Web Development, SEO, Digital Marketing, AI Automation, UI/UX Design, and Branding.
 
-Write a complete, highly practical, in-depth, original article based on the following topic specification:
+Write a deeply informative, original, practical article for this topic:
 
 TOPIC SPECIFICATION:
 - Title: "${topicSpec.title}"
@@ -94,33 +94,37 @@ TOPIC SPECIFICATION:
 - Target Service: "${topicSpec.serviceId}" (Internal link: "${topicSpec.internalLinkTarget}")
 - Target Industry: "${topicSpec.industry}"
 - Target Market: "${topicSpec.market}"
-- Content Format: "${topicSpec.format}"
+- Editorial Angle / Format: "${topicSpec.format}"
 - Primary Keyword: "${topicSpec.primaryKeyword}"
 - Secondary Keywords: ${JSON.stringify(topicSpec.secondaryKeywords)}
 - Search Intent: "${topicSpec.searchIntent}"
 
-STRICT CONTENT & SEO RULES:
-1. WORD COUNT: Total substantive words across intro, sections (paragraphs, bullets, table, callouts), conclusion, and FAQs MUST be between 1,250 and 1,800 words. Write detailed, non-repetitive, actionable paragraphs (3-5 detailed paragraphs per section across 4-5 sections).
-2. STRUCTURE:
-   - "intro": Compelling 140-180 character summary/meta description containing the primary keyword.
-   - "sections": 4 to 5 rich sections. Every section MUST have "title" and "paragraphs" (array of 3-4 detailed strings). Include "bullets" (4 items) on at least 3 sections, a "table" (with "headers" and "rows") on at least 1 section, a "cta" card on section 2 or 3 pointing to "/contact" or "${topicSpec.internalLinkTarget}", and a "callout" on at least 1 section.
-   - "conclusion": Object with "title", "paragraphs" (2 strings, including a natural CTA link to /contact), and "takeaway" (1 concise summary sentence).
-   - "faqs": 4 to 6 relevant FAQs, each with "question" and "answer" (detailed 2-3 sentence answer).
-3. INTERNAL LINKS (CRITICAL):
-   - Embed natural markdown links inside paragraphs using ONLY these verified site paths:
+CORE EDITORIAL PHILOSOPHY (CRITICAL):
+1. THE CONTENT DETERMINES THE FORMAT — NEVER THE OTHER WAY AROUND:
+   - Do NOT force every article or every section into the same cookie-cutter layout.
+   - Choose between 3 and 6 sections depending on how the subject naturally unfolds.
+   - Vary paragraph counts and structure per section like a human editor. Some sections work best as pure, authoritative prose; others benefit from a concise checklist, numbered tutorial steps, a comparison table, an architecture infographic, or a mid-article visual.
+   - ONLY include optional elements ("bullets", "steps", "table", "infographic", "includeMidImage", "callout", "cta") when they genuinely clarify the idea for the reader. Never pad an article with a table or bullet list just to fill a template.
+   - Include at most ONE natural "cta" card inside the section where it feels most relevant—never spammy.
+   - Optionally set "includeMidImage": true (with "midImageAlt" and "midImageCaption") on at most ONE section if a second editorial visual genuinely helps break up a long guide.
+
+2. STRICT CREDIBILITY & ZERO FABRICATED STATISTICS:
+   - NEVER invent percentages, conversion lift numbers, ROI multipliers, or fake "studies show" figures.
+   - If you cite a precise statistic, threshold, or performance benchmark (e.g., Core Web Vitals LCP <= 2.5s, INP <= 200ms, CLS <= 0.1, or WCAG 2.2 AA 4.5:1 contrast), it MUST be a real, verifiable standard or published benchmark, and you MUST attribute it clearly in prose AND list the credible primary source in "sources" (e.g. Google Search Central, W3C WCAG 2.2, NIST, HTTP Archive, Think with Google, Baymard Institute).
+   - When exact verified numbers are not needed, explain the real-world cause-and-effect mechanism clearly without making up impressive-sounding percentages.
+
+3. SUBSTANCE & DEPTH:
+   - Total substantive words across intro, sections, conclusion, and FAQs MUST be between 1,250 and 1,800 words. Zero fluff, zero AI cliches ("In today's fast-paced digital world", "delve into", "tapestry of", "testament to").
+   - Embed at least 3 natural markdown links using ONLY these verified site paths:
      - "${topicSpec.internalLinkTarget}"
      - "/contact"
      - "/our-work"
      - "/services"
      - "/blogs"
-   - Include at least 3 internal links naturally across paragraphs/conclusion. NEVER invent URLs like /case-studies or /blog.
-4. EXTERNAL CITATIONS:
-   - Reference real industry standards (e.g., Google Search Central, W3C, WebAIM, NIST) by name without inventing fake URLs or fabricated statistics.
-5. TONE:
-   - Professional, authoritative, human-written. Avoid AI cliches ("In today's fast-paced digital world", "delve into", "tapestry of", "testament to").
+   - Include a thoughtful "conclusion" (with 1-2 paragraphs + natural /contact CTA + "takeaway") and 3 to 6 genuinely helpful "faqs".
 
 OUTPUT SCHEMA:
-Return ONLY raw valid JSON matching this exact structure:
+Return ONLY raw valid JSON. Omit any optional field on a section if that section does not need it:
 {
   "slug": "${topicSpec.slug}",
   "category": "UPPERCASE CATEGORY (e.g. WEBSITE STRATEGY, TECHNICAL SEO, AI AUTOMATION, PERFORMANCE MARKETING, UI/UX DESIGN, BRAND STRATEGY)",
@@ -135,32 +139,46 @@ Return ONLY raw valid JSON matching this exact structure:
   "sections": [
     {
       "title": "Section H2 Heading",
-      "paragraphs": ["Detailed paragraph 1...", "Detailed paragraph 2...", "Detailed paragraph 3..."],
-      "bullets": ["Point 1: Explanation", "Point 2: Explanation", "Point 3: Explanation", "Point 4: Explanation"],
+      "paragraphs": ["Authoritative prose..."],
+      "includeMidImage": false,
+      "midImageAlt": "Optional descriptive alt text if includeMidImage is true",
+      "midImageCaption": "Optional concise caption",
+      "bullets": ["Optional concise bullet points ONLY if needed"],
+      "steps": [{ "title": "Step title", "detail": "Step explanation (use ONLY for sequential how-to/tutorials)" }],
+      "infographic": {
+        "eyebrow": "WORKFLOW / ARCHITECTURE",
+        "title": "Infographic title (use ONLY when a visual flow/architecture diagram clarifies the concept)",
+        "subtitle": "One-sentence summary",
+        "nodes": [
+          { "stage": "Stage 01", "title": "Node title", "detail": "Concise explanation" }
+        ]
+      },
       "table": {
-        "headers": ["Column 1", "Column 2", "Column 3"],
-        "rows": [["Row 1 Col 1", "Row 1 Col 2", "Row 1 Col 3"], ["Row 2 Col 1", "Row 2 Col 2", "Row 2 Col 3"]]
+        "headers": ["Col 1", "Col 2"],
+        "rows": [["Val 1", "Val 2"]]
       },
       "cta": {
-        "badge": "FREE ARCHITECTURE AUDIT",
+        "badge": "OPTIONAL CTA BADGE",
         "title": "Short CTA Headline",
-        "description": "One-sentence CTA value proposition.",
+        "description": "One-sentence value proposition.",
         "buttonText": "Schedule Free Consultation",
         "buttonHref": "/contact"
       },
-      "callout": "Concise strategic framework takeaway."
+      "callout": "Optional strategic takeaway ONLY when a key insight deserves emphasis."
     }
   ],
   "conclusion": {
     "title": "Conclusion Heading",
-    "paragraphs": ["Summary paragraph 1...", "Next step paragraph with [Schedule a consultation](/contact)..."],
+    "paragraphs": ["Summary paragraph...", "Next step paragraph with [Schedule a consultation](/contact)..."],
     "takeaway": "One-sentence executive takeaway."
   },
   "faqs": [
     { "question": "Question 1?", "answer": "Detailed answer 1." },
     { "question": "Question 2?", "answer": "Detailed answer 2." },
-    { "question": "Question 3?", "answer": "Detailed answer 3." },
-    { "question": "Question 4?", "answer": "Detailed answer 4." }
+    { "question": "Question 3?", "answer": "Detailed answer 3." }
+  ],
+  "sources": [
+    { "label": "Official Standard or Credible Source Name (e.g. Google Search Central: Core Web Vitals)", "url": "https://developers.google.com/search/docs/appearance/core-web-vitals" }
   ]
 }
 `;
@@ -175,7 +193,28 @@ Return ONLY raw valid JSON matching this exact structure:
     throw new Error(`Failed to parse Gemini JSON output: ${err.message}\nRaw output sample: ${cleanJson.slice(0, 300)}`);
   }
 
-  // Attach verified media licence and metadata
+  // Attach verified mid-article image if Gemini requested one on a section
+  if (Array.isArray(parsed.sections)) {
+    let midAttached = false;
+    for (const s of parsed.sections) {
+      if (!midAttached && s.includeMidImage) {
+        const midImg = selectImageForTopic(topicSpec.serviceId, topicSpec.industry);
+        if (midImg.imageUrl && midImg.imageUrl !== verifiedImage.imageUrl) {
+          s.image = {
+            src: midImg.imageUrl,
+            alt: s.midImageAlt || s.title,
+            caption: s.midImageCaption || midImg.credit,
+          };
+          midAttached = true;
+        }
+      }
+      delete s.includeMidImage;
+      delete s.midImageAlt;
+      delete s.midImageCaption;
+    }
+  }
+
+  // Attach verified cover media licence and metadata
   parsed.slug = parsed.slug || topicSpec.slug;
   parsed.title = parsed.title || topicSpec.title;
   parsed.visual = parsed.visual || defaultVisual;
