@@ -314,6 +314,45 @@
         "UK"
       ],
       "searchIntent": "Strategic / How-To"
+    },
+    {
+      "id": "build-compliant-healthcare-booking-portal",
+      "title": "How to Build a HIPAA and DISHA Compliant Healthcare Booking Portal",
+      "slug": "build-compliant-healthcare-booking-portal",
+      "primaryKeyword": "healthcare patient booking portal development",
+      "publishedDate": "2026-12-04",
+      "service": "WEBSITE STRATEGY",
+      "industry": "Dental and Healthcare",
+      "market": [
+        "India"
+      ],
+      "searchIntent": "Informational / How-To"
+    },
+    {
+      "id": "automated-ai-product-catalog-enrichment",
+      "title": "Building Automated AI Product Catalog Enrichment and Tagging Pipelines",
+      "slug": "automated-ai-product-catalog-enrichment",
+      "primaryKeyword": "AI product catalog enrichment",
+      "publishedDate": "2026-12-04",
+      "service": "AI AUTOMATION",
+      "industry": "Ecommerce",
+      "market": [
+        "UK"
+      ],
+      "searchIntent": "How-To Guide"
+    },
+    {
+      "id": "accessible-healthcare-app-design-wcag",
+      "title": "Accessible Healthcare App Design: WCAG 2.2 AA Compliance for Patient Portals",
+      "slug": "accessible-healthcare-app-design-wcag",
+      "primaryKeyword": "healthcare UX accessibility WCAG",
+      "publishedDate": "2026-12-04",
+      "service": "UI/UX DESIGN",
+      "industry": "Dental and Healthcare",
+      "market": [
+        "India"
+      ],
+      "searchIntent": "Problem-Solving / How-To"
     }
   ]
 }
