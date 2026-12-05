@@ -353,6 +353,71 @@
         "India"
       ],
       "searchIntent": "Problem-Solving / How-To"
+    },
+    {
+      "id": "nextjs-15-architecture-for-b2b-saas",
+      "title": "Next.js 15 and Server Components Architecture for B2B SaaS Platforms",
+      "slug": "nextjs-15-architecture-for-b2b-saas",
+      "primaryKeyword": "Nextjs 15 enterprise architecture",
+      "publishedDate": "2026-12-05",
+      "service": "WEBSITE STRATEGY",
+      "industry": "Professional and B2B Services",
+      "market": [
+        "US"
+      ],
+      "searchIntent": "Informational / Strategic"
+    },
+    {
+      "id": "ecommerce-index-bloat-crawl-budget-recovery",
+      "title": "How to Recover from an Ecommerce Index Bloat and Crawl Budget Crisis",
+      "slug": "ecommerce-index-bloat-crawl-budget-recovery",
+      "primaryKeyword": "ecommerce crawl budget optimization",
+      "publishedDate": "2026-12-05",
+      "service": "TECHNICAL SEO",
+      "industry": "Ecommerce",
+      "market": [
+        "UK"
+      ],
+      "searchIntent": "Technical Problem-Solving"
+    },
+    {
+      "id": "linkedin-ads-vs-google-search-b2b",
+      "title": "LinkedIn Ads vs Google Search Ads for Enterprise B2B Lead Generation",
+      "slug": "linkedin-ads-vs-google-search-b2b",
+      "primaryKeyword": "LinkedIn ads vs Google ads for B2B",
+      "publishedDate": "2026-12-05",
+      "service": "PERFORMANCE MARKETING",
+      "industry": "Professional and B2B Services",
+      "market": [
+        "India"
+      ],
+      "searchIntent": "Comparison"
+    },
+    {
+      "id": "ai-agents-real-estate-qualification",
+      "title": "Autonomous AI Agents for Real Estate Inquiry Qualification and Scheduling",
+      "slug": "ai-agents-real-estate-qualification",
+      "primaryKeyword": "real estate AI lead qualification agent",
+      "publishedDate": "2026-12-05",
+      "service": "AI AUTOMATION",
+      "industry": "Real Estate",
+      "market": [
+        "India"
+      ],
+      "searchIntent": "Trending Tech / Commercial"
+    },
+    {
+      "id": "interactive-property-floorplan-ux-design",
+      "title": "Interactive Property Floorplan and 3D Virtual Tour UX Design Patterns",
+      "slug": "interactive-property-floorplan-ux-design",
+      "primaryKeyword": "real estate 3D virtual tour UX",
+      "publishedDate": "2026-12-05",
+      "service": "UI/UX DESIGN",
+      "industry": "Real Estate",
+      "market": [
+        "US"
+      ],
+      "searchIntent": "How-To Guide"
     }
   ]
 }
