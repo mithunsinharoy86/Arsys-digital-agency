@@ -10,7 +10,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { generateAdaptiveArticle } from './lib/adaptive-editorial.mjs';
+import { generateAdaptiveArticle, reviseAdaptiveArticle } from './lib/adaptive-editorial.mjs';
 import { validateAdaptiveArticle } from './lib/adaptive-qc.mjs';
 
 const REPORTS_DIR = path.resolve('reports');
@@ -70,8 +70,14 @@ async function main() {
     console.log(`\n[test] (${i + 1}/3) Generating ${topic.format}: "${topic.title}"...`);
 
     try {
-      const article = await generateAdaptiveArticle(topic, apiKey, recentBlueprints);
-      const qc = validateAdaptiveArticle(article, [], [], { format: topic.format });
+      let article = await generateAdaptiveArticle(topic, apiKey, recentBlueprints);
+      let qc = validateAdaptiveArticle(article, [], [], { format: topic.format });
+
+      if (qc.editorialApprovalStatus === 'REJECTED') {
+        console.log(`  -> Initial QC REJECTED (${qc.issues.map((iss) => iss.code).join(', ')}). Running 1 targeted editorial revision...`);
+        article = await reviseAdaptiveArticle(article, qc.issues, topic, apiKey);
+        qc = validateAdaptiveArticle(article, [], [], { format: topic.format });
+      }
 
       recentBlueprints.push({
         editorialFormat: article.editorialBlueprint?.editorialFormat || topic.format,

@@ -181,3 +181,77 @@ Return ONLY raw valid JSON (do NOT include a readTime field; it will be calculat
 
   return parsed;
 }
+
+/**
+ * Targeted single-pass editorial revision when QC rejects a draft for specific issues
+ * (e.g. missing 1 internal link or slightly below depth threshold).
+ */
+export async function reviseAdaptiveArticle(article, issues, topicSpec, apiKey) {
+  const issueList = issues.map((i) => `- ${i.code}: ${i.message}`).join('\n');
+  const prompt = `
+You are a Senior Editorial Director revising your own draft after an independent Quality Control audit rejected it for specific issues.
+
+QC REJECTION REASONS TO FIX:
+${issueList}
+
+REVISION RULES:
+1. Fix ONLY the specific QC issues listed above. Preserve the article's editorial blueprint, tone, and structure.
+2. If INSUFFICIENT_DEPTH: expand technical/strategic explanations with concrete operational details, edge cases, or troubleshooting—NEVER add fluff or filler.
+3. If INSUFFICIENT_INTERNAL_LINKS: weave in natural markdown links using ONLY verified site paths:
+   "${topicSpec.internalLinkTarget}", "/contact", "/our-work", "/services", "/blogs", "/industries/real-estate", "/industries/dental-clinics", "/industries/ecommerce", "/industries/professional-services".
+4. Do NOT add FAQs, CTAs, or tables unless they were already in the draft.
+5. Do NOT invent statistics or cite klyroworks.com as research evidence.
+6. Return the complete updated JSON object (without readTime).
+
+DRAFT JSON TO REVISE:
+${JSON.stringify({
+  slug: article.slug,
+  category: article.category,
+  title: article.title,
+  intro: article.intro,
+  visual: article.visual,
+  primaryKeyword: article.primaryKeyword,
+  secondaryKeywords: article.secondaryKeywords,
+  searchIntent: article.searchIntent,
+  showFeaturedImage: article.showFeaturedImage,
+  showRelatedHub: article.showRelatedHub,
+  editorialBlueprint: article.editorialBlueprint,
+  blocks: article.blocks,
+  conclusion: article.conclusion,
+  faqs: article.faqs,
+  sources: article.sources,
+})}
+`;
+
+  const rawJson = await callGemini(prompt, apiKey);
+  const cleanJson = rawJson.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/```\s*$/i, '').trim();
+  const revised = JSON.parse(cleanJson);
+
+  // Preserve verified media & metadata
+  revised.image = article.image;
+  revised.imageAlt = article.imageAlt;
+  revised.imageCredit = article.imageCredit;
+  revised.imageSource = article.imageSource;
+  revised.imageLicenceUrl = article.imageLicenceUrl;
+  revised.imagePhotographer = article.imagePhotographer;
+  revised.publishedAt = article.publishedAt;
+  revised.author = article.author;
+
+  if (Array.isArray(revised.blocks)) {
+    for (const block of revised.blocks) {
+      if (block && block.type === 'image' && !block.src) {
+        const inlineMedia = selectImageForTopic(topicSpec.serviceId, topicSpec.industry);
+        block.src = inlineMedia.imageUrl;
+        block.caption = block.caption || inlineMedia.credit;
+      }
+    }
+  }
+
+  delete revised.readTime;
+  const actualWords = getWordCount(extractAdaptiveText(revised));
+  const calculatedMinutes = Math.max(1, Math.round(actualWords / 220));
+  revised.calculatedWordCount = actualWords;
+  revised.calculatedReadTime = `${calculatedMinutes} min read`;
+
+  return revised;
+}
